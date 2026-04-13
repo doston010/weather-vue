@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherVue - Beautiful Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header glass">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    <h1>WeatherVue</h1>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="city-input" placeholder="Search city...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="unit-toggle">°C</button>
+                    <button class="icon-btn" id="location-btn">
+                        <i class="fas fa-location-crosshairs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Current Weather -->
+            <div class="current-weather glass">
+                <div class="weather-main">
+                    <div class="location-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h2 id="city-name">Tashkent, Uzbekistan</h2>
+                        <p id="current-date">Sunday, 12 April 2026</p>
+                    </div>
+                    <div class="temperature-display">
+                        <div class="weather-icon" id="weather-icon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="temp-info">
+                            <span class="temp-value" id="current-temp">24</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <p class="weather-desc" id="weather-desc">Sunny</p>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <i class="fas fa-wind"></i>
+                        <span class="detail-value" id="wind-speed">12 km/h</span>
+                        <span class="detail-label">Wind</span>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-tint"></i>
+                        <span class="detail-value" id="humidity">45%</span>
+                        <span class="detail-label">Humidity</span>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-eye"></i>
+                        <span class="detail-value" id="visibility">10 km</span>
+                        <span class="detail-label">Visibility</span>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        <span class="detail-value" id="pressure">1013 hPa</span>
+                        <span class="detail-label">Pressure</span>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-sun"></i>
+                        <span class="detail-value" id="uv-index">6</span>
+                        <span class="detail-label">UV Index</span>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-cloud"></i>
+                        <span class="detail-value" id="cloud-cover">20%</span>
+                        <span class="detail-label">Clouds</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div class="forecast-section glass">
+                <h3><i class="fas fa-clock"></i> Hourly Forecast</h3>
+                <div class="hourly-scroll" id="hourly-forecast">
+                    <!-- Hourly items will be loaded by JS -->
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast -->
+            <div class="forecast-section glass">
+                <h3><i class="fas fa-calendar-week"></i> 7-Day Forecast</h3>
+                <div class="daily-forecast" id="daily-forecast">
+                    <!-- Daily items will be loaded by JS -->
+                </div>
+            </div>
+
+            <!-- Sun & Moon -->
+            <div class="sun-moon glass">
+                <div class="sun-info">
+                    <h4><i class="fas fa-sun"></i> Sunrise & Sunset</h4>
+                    <div class="sun-times">
+                        <div class="sun-time">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="sunrise">05:42 AM</span>
+                            <small>Sunrise</small>
+                        </div>
+                        <div class="sun-arc">
+                            <div class="arc"></div>
+                        </div>
+                        <div class="sun-time">
+                            <i class="fas fa-arrow-down"></i>
+                            <span id="sunset">07:18 PM</span>
+                            <small>Sunset</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="moon-info">
+                    <h4><i class="fas fa-moon"></i> Moon Phase</h4>
+                    <div class="moon-display">
+                        <div class="moon-icon">
+                            <i class="fas fa-moon"></i>
+                        </div>
+                        <span id="moon-phase">Waxing Gibbous</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Map Placeholder -->
+            <div class="weather-map glass">
+                <h3><i class="fas fa-map"></i> Weather Map</h3>
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Interactive weather map</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
